@@ -13,6 +13,7 @@ import { DeveloperModule } from './developer/developer.module';
 import { ManagerModule } from './manager/manager.module';
 import { AuthModule } from './auth/auth.module';
 import { ResourceModule } from './resource/resource.module';
+import { UserModule } from './user/user.module';
 import { AdminModule } from './admin/admin.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -27,6 +28,7 @@ import { AppService } from './app.service';
     ManagerModule,
     AuthModule,
     ResourceModule,
+    UserModule,
     AdminModule,
   ],
   controllers: [AppController],
