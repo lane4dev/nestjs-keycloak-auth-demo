@@ -21,7 +21,7 @@ export class DeveloperController {
   constructor(private readonly developerService: DeveloperService) {}
 
   @Post()
-  @Roles({ roles: ['realm:developer'] })
+  @Roles({ roles: ['realm:developer', 'realm:admin'] })
   @Scopes('create')
   create(@Body() createDeveloperDto: CreateDeveloperDto) {
     return this.developerService.create(createDeveloperDto);

@@ -15,7 +15,7 @@ import { Resource, Roles, Scopes } from 'nest-keycloak-connect';
 
 @ApiTags('manager')
 @ApiBearerAuth()
-@Roles({ roles: ['realm:manager'] })
+@Roles({ roles: ['realm:manager', 'realm:admin'] })
 @Resource('manager')
 @Controller('manager')
 export class ManagerController {
