@@ -9,6 +9,7 @@ import {
 
 import { KeycloakConfigService } from './config/keycloak-config.service';
 import { ConfigModule } from './config/config.module';
+import { DeveloperModule } from './developer/developer.module';
 import { ManagerModule } from './manager/manager.module';
 import { AuthModule } from './auth/auth.module';
 import { AppController } from './app.controller';
@@ -20,6 +21,7 @@ import { AppService } from './app.service';
       useExisting: KeycloakConfigService,
       imports: [ConfigModule],
     }),
+    DeveloperModule,
     ManagerModule,
     AuthModule,
   ],
