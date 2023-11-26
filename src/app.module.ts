@@ -12,6 +12,7 @@ import { ConfigModule } from './config/config.module';
 import { DeveloperModule } from './developer/developer.module';
 import { ManagerModule } from './manager/manager.module';
 import { AuthModule } from './auth/auth.module';
+import { ResourceModule } from './resource/resource.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
@@ -24,6 +25,7 @@ import { AppService } from './app.service';
     DeveloperModule,
     ManagerModule,
     AuthModule,
+    ResourceModule,
   ],
   controllers: [AppController],
   providers: [
