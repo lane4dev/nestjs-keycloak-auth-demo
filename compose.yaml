@@ -16,6 +16,48 @@ services:
       - start-dev --hostname-strict=false
     volumes:
       - keycloak_data:/opt/keycloak/data
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - app-network
+
+  nest-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - 3000:3000
+    environment:
+      NODE_ENV: production
+      KEYCLOAK_AUTH_SERVER_URL: http://keycloak:8080
+      KEYCLOAK_REALM: dev
+      KEYCLOAK_CLIENT_ID: backend-api-demo
+      KEYCLOAK_SECRET: k7J3qaClToKHHlDERTDoVzgdLNvJz1IQ
+      KEYCLOAK_COOKIE_KEY: KEYCLOAK_JWT
+    depends_on:
+      keycloak:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - app-network
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget --no-verbose --tries=1 --spider http://localhost:3000/api/v1/health || exit 1",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
 
 volumes:
   keycloak_data:
+
+networks:
+  app-network:
+    driver: bridge
